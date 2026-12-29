@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220">
+  <defs>
+    <linearGradient id="leafMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B8848" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#375C32" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="leafMist" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#87AE74" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#B5C9A4" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#4D7444" stroke-linecap="round">
+    <path d="M-8 14 Q52 40 120 74 Q174 102 225 130" stroke-width="3" opacity="0.54"/>
+    <path d="M18 -6 Q78 24 148 48 Q196 64 246 72" stroke-width="2.2" opacity="0.42"/>
+    <path d="M46 36 Q78 88 94 156" stroke-width="1.9" opacity="0.36"/>
+    <path d="M42 30 L48 39" stroke="#375731" stroke-width="2" opacity="0.55"/>
+    <path d="M114 66 L120 76" stroke="#375731" stroke-width="1.8" opacity="0.5"/>
+  </g>
+  <g fill="url(#leafMist)">
+    <path d="M74 20 Q124 -2 174 2 Q126 18 74 20 Z"/>
+    <path d="M150 48 Q206 30 264 38 Q208 52 150 48 Z"/>
+    <path d="M172 102 Q226 94 274 114 Q218 116 172 102 Z"/>
+    <path d="M84 110 Q114 148 118 192 Q92 154 84 110 Z"/>
+  </g>
+  <g fill="url(#leafMain)">
+    <path d="M48 38 Q94 18 142 16 Q98 34 48 38 Z"/>
+    <path d="M48 40 Q94 46 138 66 Q90 58 48 40 Z"/>
+    <path d="M44 42 Q58 84 64 124 Q46 86 44 42 Z"/>
+    <path d="M118 72 Q166 52 218 52 Q170 69 118 72 Z"/>
+    <path d="M118 74 Q164 84 204 110 Q156 96 118 74 Z"/>
+    <path d="M112 76 Q128 118 134 156 Q114 118 112 76 Z"/>
+    <path d="M188 110 Q232 102 272 112 Q228 118 188 110 Z"/>
+    <path d="M184 112 Q216 142 238 174 Q202 146 184 112 Z"/>
+    <path d="M14 28 Q-6 66 -8 106 Q12 72 14 28 Z"/>
+    <path d="M22 30 Q36 74 36 116 Q20 76 22 30 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4EFE1" />
+  <title>遇见财校 · 湛江财贸学校国风校园H5</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="h5-stage" id="h5Stage" aria-label="遇见财校国风交互式H5画卷">
+
+      <!-- 全局仅保留左上角背景音乐开关（符合考核文档与参考案例位置） -->
+      <button type="button" class="music-btn" id="musicBtn" aria-label="开启背景音乐" title="开启 / 关闭国风背景音乐">
+        <span class="music-disc" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="30" height="30">
+            <circle cx="18" cy="18" r="16" fill="rgba(46, 74, 52, 0.88)" stroke="#E7C87E" stroke-width="1.6"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="rgba(231, 200, 126, 0.68)" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <path d="M16 23V12.5L23.5 11V20.5" fill="none" stroke="#FFF9EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="23" r="2.2" fill="#FFF9EC"/>
+            <circle cx="21.7" cy="20.8" r="2.2" fill="#FFF9EC"/>
+          </svg>
+        </span>
+        <span class="music-slash" aria-hidden="true"></span>
+        <span class="music-notes" aria-hidden="true"><i>♪</i><i>♫</i></span>
+      </button>
+
+      <!-- 如后续放入自定义音乐 audio/bgm.mp3，将自动优先播放 -->
+      <audio id="bgmAudio" src="audio/bgm.mp3" loop preload="none"></audio>
+
+      <!-- =========================================================
+           第 1 页：引导页（统一宣纸青绿国风 · 月亮门湖畔财校画镜 + 醒狮迎新 + 手动点击开启）
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-intro is-active" id="page-1" data-page="1" aria-label="引导页">
+        <div class="guofeng-decor" aria-hidden="true">
+          <canvas class="fw-canvas" data-fw="soft"></canvas>
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <svg class="sky-bird-flock flock-high" viewBox="0 0 130 56" width="110" height="48">
+            <path class="bird-wing" d="M12 30 Q22 15 32 27 Q41 15 52 26" fill="none" stroke="#22352A" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 18 Q66 7 74 16 Q82 7 91 15" fill="none" stroke="#2B4235" stroke-width="2" stroke-linecap="round"/>
+            <path class="bird-wing w3" d="M94 35 Q101 26 108 33 Q115 26 123 32" fill="none" stroke="#365242" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-l" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <div class="gf-sparkle sp-r" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-1"></span>
+          <span class="drift-leaf lf-2"></span>
+          <span class="glow-mote m1"></span>
+          <span class="glow-mote m2"></span>
+        </div>
+
+        <div class="page-inner intro-inner">
+          <div class="intro-logo-wrap anim-item" data-anim="stamp-in" style="--delay: 0.08s">
+            <img src="images/school_logo.png" alt="湛江财贸学校" class="intro-school-logo" />
+          </div>
+
+          <!-- 国风月亮门画镜（3D 立体翻页展镜） -->
+          <div class="intro-moongate-stage anim-item" data-anim="flip-y" style="--delay: 0.24s">
+            <div class="moongate-ring">
+              <div class="moongate-photo">
+                <img src="images/campus_main_flag.jpg" alt="湛江财贸学校主教学楼与飘扬红旗" />
+              </div>
+            </div>
+            <img src="images/ip_wave.png" alt="湛江岭南小醒狮迎新" class="intro-lion mascot-float" />
+          </div>
+
+          <h1 class="intro-title typewriter-text anim-item" data-anim="fade-in" style="--delay: 0.45s" data-typewriter="欢迎来到湛江财贸学校">欢迎来到湛江财贸学校</h1>
+          <p class="intro-sub anim-item" data-anim="brush-wipe" style="--delay: 0.72s">始于一九五九 · 遇见岭南职教芳华</p>
+
+          <div class="intro-progress-wrap anim-item" data-anim="scroll-unroll" style="--delay: 0.32s">
+            <div class="intro-progress-track">
+              <div class="intro-progress-bar" id="introProgressBar"></div>
+            </div>
+            <span class="intro-progress-num" id="introProgressNum">0%</span>
+          </div>
+
+          <div class="intro-enter-wrap" id="introEnterWrap">
+            <button type="button" class="intro-enter-btn" id="introEnterBtn" data-goto="2" data-transition="fade">
+              <span>轻触开启画卷</span>
+              <span class="enter-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+          <p class="intro-credit anim-item" data-anim="fade-up" style="--delay: 0.9s">
+            <span class="credit-rule" aria-hidden="true"></span>
+            <span>制作：祝友财</span>
+            <span class="credit-rule" aria-hidden="true"></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 2 页：封面页（遇见财校 · 宣纸竹叶远山国风封面）
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-cover" id="page-2" data-page="2" aria-label="封面页：遇见财校">
+        <div class="guofeng-decor" aria-hidden="true">
+          <canvas class="fw-canvas" data-fw="soft"></canvas>
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <!-- 横跨天际振翅飞鸟（高低双群） -->
+          <svg class="sky-bird-flock flock-high" viewBox="0 0 130 56" width="112" height="48">
+            <path class="bird-wing" d="M12 30 Q22 15 32 27 Q41 15 52 26" fill="none" stroke="#22352A" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 18 Q66 7 74 16 Q82 7 91 15" fill="none" stroke="#2B4235" stroke-width="2" stroke-linecap="round"/>
+            <path class="bird-wing w3" d="M94 35 Q101 26 108 33 Q115 26 123 32" fill="none" stroke="#365242" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="sky-bird-flock flock-mid" viewBox="0 0 110 44" width="88" height="36">
+            <path class="bird-wing" d="M10 24 Q18 12 26 22 Q34 12 42 21" fill="none" stroke="#273D30" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M54 15 Q61 6 68 14 Q75 6 82 13" fill="none" stroke="#355040" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-r" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-1"></span>
+          <span class="drift-leaf lf-2"></span>
+          <span class="drift-leaf lf-3"></span>
+          <span class="glow-mote m1"></span>
+        </div>
+
+        <!-- 底部实景校园帘幕拉升融合 -->
+        <div class="cover-bleed-photo anim-item" data-anim="curtain-up" style="--delay: 1.15s">
+          <img src="images/cover_main.jpg" alt="湛江财贸学校主教学楼与青春学子" />
+          <span class="cover-loc-tag">广东湛江 · 国家中职示范校</span>
+        </div>
+
+        <div class="page-inner cover-inner">
+          <div class="cover-hero-row">
+            <!-- 左上：Welcome to + 错落水墨书法大字 + 朱红印章 -->
+            <div class="cover-title-block">
+              <p class="cover-welcome anim-item" data-anim="fade-in" style="--delay: 0.12s">Welcome to</p>
+              <div class="cover-calligraphy" aria-label="遇见财校">
+                <span class="calli-char c1 anim-item" data-anim="ink-drop" style="--delay: 0.25s">遇</span>
+                <span class="calli-char c2 anim-item" data-anim="ink-drop" style="--delay: 0.42s">见</span>
+                <span class="calli-char c3 anim-item" data-anim="ink-drop" style="--delay: 0.58s">财</span>
+                <span class="calli-char c4 anim-item" data-anim="ink-drop" style="--delay: 0.74s">校</span>
+              </div>
+              <div class="red-seal anim-item" data-anim="stamp-in" style="--delay: 0.92s" aria-label="湛江财贸印章">
+                <span>湛江</span>
+                <span>财贸</span>
+              </div>
+            </div>
+
+            <!-- 右侧：竖排校韵诗行 + 朱红细竖线 -->
+            <div class="cover-poem anim-item" data-anim="fade-in" style="--delay: 0.85s">
+              <span class="poem-rule" aria-hidden="true"></span>
+              <p class="poem-line anim-item" data-anim="slide-down" style="--delay: 0.92s">诚信立身传薪火</p>
+              <p class="poem-line anim-item" data-anim="slide-down" style="--delay: 1.08s">技能立业展芳华</p>
+              <p class="poem-line anim-item" data-anim="slide-down" style="--delay: 1.24s">书声朗朗伴朝露</p>
+              <p class="poem-line anim-item" data-anim="slide-down" style="--delay: 1.4s">财道青青映岭南</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 封面页底部仅保留干净的下一页按钮（不遮挡校园实景学子） -->
+        <div class="page-actions anim-item" data-anim="fade-up" style="--delay: 1.55s">
+          <button type="button" class="gf-btn gf-btn-primary" data-goto="3" data-transition="shutter">下一页</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 3 页：目录页（金色祥云卷轴 + 无框飞白笔触目录，无多余“下一页”）
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-toc" id="page-3" data-page="3" aria-label="目录页：遇见财校目录">
+        <div class="guofeng-decor" aria-hidden="true">
+          <canvas class="fw-canvas" data-fw="festive"></canvas>
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <svg class="sky-bird-flock flock-low" viewBox="0 0 120 48" width="96" height="38">
+            <path class="bird-wing" d="M12 26 Q21 14 30 24 Q39 14 48 23" fill="none" stroke="#253A2E" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 16 Q65 8 72 15 Q79 8 86 14" fill="none" stroke="#314C3D" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-l" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <div class="gf-sparkle sp-r" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-1"></span>
+          <span class="glow-mote m1"></span>
+          <span class="glow-mote m2"></span>
+        </div>
+
+        <div class="page-inner toc-inner">
+          <!-- 雅致国风宣纸卷轴匾额（竹青鎏金细框 + 朱红印章，与全站水墨宣纸风格统一） -->
+          <div class="toc-scroll-header anim-item" data-anim="scroll-unroll" style="--delay: 0.12s">
+            <span class="scroll-rod rod-l" aria-hidden="true"></span>
+            <div class="toc-plaque">
+              <span class="plaque-corner tl" aria-hidden="true"></span>
+              <span class="plaque-corner tr" aria-hidden="true"></span>
+              <span class="plaque-corner bl" aria-hidden="true"></span>
+              <span class="plaque-corner br" aria-hidden="true"></span>
+              <h2 class="toc-title">
+                <span>遇见财校</span>
+                <em class="toc-seal">目录</em>
+              </h2>
+            </div>
+            <span class="scroll-rod rod-r" aria-hidden="true"></span>
+          </div>
+
+          <!-- 5个留白水墨飞白下划线章节项（直接点击跳转，无多余下一页按钮） -->
+          <nav class="toc-list" aria-label="章节目录">
+            <button type="button" class="toc-item anim-item" data-anim="slide-right" style="--delay: 0.48s" data-goto="4" data-transition="slide-left">
+              <span class="toc-row-top">
+                <span class="toc-label">财校概览</span>
+                <span class="toc-sub">建校底蕴 · 校园全景</span>
+              </span>
+              <img src="images/decor_brush_line.png" alt="" class="toc-brush-line" aria-hidden="true" />
+            </button>
+
+            <button type="button" class="toc-item anim-item" data-anim="slide-right" style="--delay: 0.64s" data-goto="5" data-transition="shutter">
+              <span class="toc-row-top">
+                <span class="toc-label">德能特色</span>
+                <span class="toc-sub">四大专业 · 技能名片</span>
+              </span>
+              <img src="images/decor_brush_line.png" alt="" class="toc-brush-line" aria-hidden="true" />
+            </button>
+
+            <button type="button" class="toc-item anim-item" data-anim="slide-right" style="--delay: 0.8s" data-goto="6" data-transition="slide-up">
+              <span class="toc-row-top">
+                <span class="toc-label">一日畅游</span>
+                <span class="toc-sub">晨读实训 · 校园时光</span>
+              </span>
+              <img src="images/decor_brush_line.png" alt="" class="toc-brush-line" aria-hidden="true" />
+            </button>
+
+            <button type="button" class="toc-item anim-item" data-anim="slide-right" style="--delay: 0.96s" data-goto="7" data-transition="zoom-fade">
+              <span class="toc-row-top">
+                <span class="toc-label">古今风采</span>
+                <span class="toc-sub">岁月记忆 · 现代地标</span>
+              </span>
+              <img src="images/decor_brush_line.png" alt="" class="toc-brush-line" aria-hidden="true" />
+            </button>
+
+            <button type="button" class="toc-item anim-item" data-anim="slide-right" style="--delay: 1.12s" data-goto="8" data-transition="fade">
+              <span class="toc-row-top">
+                <span class="toc-label">感谢遇见</span>
+                <span class="toc-sub">青春寄语 · 未完待续</span>
+              </span>
+              <img src="images/decor_brush_line.png" alt="" class="toc-brush-line" aria-hidden="true" />
+            </button>
+          </nav>
+
+          <p class="toc-motto anim-item" data-anim="fade-up" style="--delay: 1.32s">
+            <span class="motto-seal">校训</span> 诚信立身 · 技能立业
+          </p>
+        </div>
+
+        <div class="mascot-dock mascot-guide anim-item" data-anim="bounce-pop" style="--delay: 1.38s">
+          <img src="images/ip_guide.png" alt="湛江岭南小醒狮指引目录" class="mascot-img mascot-float" />
+        </div>
+        <div class="page-actions anim-item" data-anim="fade-up" style="--delay: 1.5s">
+          <button type="button" class="gf-btn gf-btn-ghost" data-goto="2" data-transition="fade">返回封面</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 4 页：概览页（财校概览 · 无框宣纸排版 + 水平拖动校园画册）
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-overview" id="page-4" data-page="4" aria-label="概览页：财校概览">
+        <div class="guofeng-decor" aria-hidden="true">
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <svg class="sky-bird-flock flock-mid" viewBox="0 0 120 48" width="98" height="40">
+            <path class="bird-wing" d="M12 28 Q21 15 30 25 Q39 15 48 24" fill="none" stroke="#22352A" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 18 Q65 8 72 16 Q79 8 86 15" fill="none" stroke="#2F493A" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="bird-wing w3" d="M90 32 Q96 24 102 30 Q108 24 114 29" fill="none" stroke="#3E5C4A" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-r" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-2"></span>
+          <span class="glow-mote m2"></span>
+        </div>
+
+        <div class="page-inner overview-inner">
+          <!-- 第一层：牌匾轻摆标题 -->
+          <div class="section-header anim-item" data-anim="swing-in" style="--delay: 0.1s">
+            <h2 class="section-title gold-ink">财校概览</h2>
+            <p class="section-subtitle">始建于 1959 · 国家级重点中职学校</p>
+          </div>
+
+          <!-- 第二层：笔触拭开简介 + 卷轴展开实力数据 -->
+          <div class="ink-prose-wrap anim-item" data-anim="brush-wipe" style="--delay: 0.46s">
+            <p class="prose-lead">
+              <strong>湛江财贸中等专业学校</strong>坐落于滨海湛江麻章区，占地185亩，系国家中职教育改革发展示范学校、广东省高水平中职学校。
+            </p>
+            <p class="prose-body">
+              秉持“<strong>诚信立身、技能立业</strong>”校训与“尊师、乐学、励志、进取”学风，以财经、商贸、信息技术与现代服务四大专业群培育粤西技能栋梁。
+            </p>
+          </div>
+
+          <div class="overview-metrics anim-item" data-anim="scroll-unroll" style="--delay: 0.72s">
+            <div class="metric-cell">
+              <strong>67载</strong>
+              <span>办学积淀</span>
+            </div>
+            <div class="metric-cell">
+              <strong>68间</strong>
+              <span>专业实训室</span>
+            </div>
+            <div class="metric-cell">
+              <strong>90间</strong>
+              <span>智慧教室</span>
+            </div>
+            <div class="metric-cell">
+              <strong>90%+</strong>
+              <span>升学就业率</span>
+            </div>
+          </div>
+
+          <div class="overview-motto-bar anim-item" data-anim="zoom-blur" style="--delay: 0.88s">
+            <span class="motto-row"><span class="motto-seal">校风</span> 明理 · 守纪 · 和谐 · 创新</span>
+            <span class="motto-row"><span class="motto-seal">教风</span> 博学 · 修身 · 敬业 · 奉献</span>
+          </div>
+
+          <!-- 第三层：帘幕拉升校园画册 -->
+          <div class="carousel-block anim-item" data-anim="curtain-up" style="--delay: 1.06s">
+            <div class="h-carousel" id="overviewCarousel" tabindex="0" role="region" aria-label="财校校园风貌水平拖动轮播">
+              <figure class="h-slide" data-lightbox-src="images/campus_building.jpg" data-lightbox-title="湛江财贸学校教学主楼" data-lightbox-desc="宽敞明亮的现代教学主楼，矗立于葱郁绿树之间，承载代代财校学子的青春理想。">
+                <img src="images/campus_building.jpg" alt="湛江财贸学校教学主楼" draggable="false" />
+                <figcaption>教学主楼 · 书香致远</figcaption>
+              </figure>
+              <figure class="h-slide" data-lightbox-src="images/campus_caidao.jpg" data-lightbox-title="财道广场" data-lightbox-desc="校园文化地标“财道广场”，镌刻财校精神，繁花与椰风相映成趣。">
+                <img src="images/campus_caidao.jpg" alt="财道广场" draggable="false" />
+                <figcaption>财道广场 · 文化地标</figcaption>
+              </figure>
+              <figure class="h-slide" data-lightbox-src="images/campus_lake.jpg" data-lightbox-title="翠湖映楼" data-lightbox-desc="碧波微漾映蓝天，水岸绿树成荫，是学子课余静心阅读的诗意角落。">
+                <img src="images/campus_lake.jpg" alt="校园湖畔倒影" draggable="false" />
+                <figcaption>翠湖映楼 · 绿色校园</figcaption>
+              </figure>
+              <figure class="h-slide" data-lightbox-src="images/campus_track.jpg" data-lightbox-title="标准塑胶运动场" data-lightbox-desc="红白相间的标准跑道与绿茵球场，见证清晨朗朗书声与热血奔跑。">
+                <img src="images/campus_track.jpg" alt="标准塑胶运动场" draggable="false" />
+                <figcaption>活力操场 · 青春飞扬</figcaption>
+              </figure>
+              <figure class="h-slide" data-lightbox-src="images/campus_sculpture.jpg" data-lightbox-title="石栏观景平台" data-lightbox-desc="白石栏杆围起的开阔校园广场，远眺绿茵操场与财经商贸实训基地，视野明朗开阔。">
+                <img src="images/campus_sculpture.jpg" alt="校园石栏观景平台" draggable="false" />
+                <figcaption>石栏广场 · 视野开阔</figcaption>
+              </figure>
+            </div>
+            <div class="overview-drag-foot">
+              <span class="drag-pill"><i class="drag-arrows" aria-hidden="true">⇄</i> 水平拖动图片</span>
+              <div class="carousel-dots" data-for="overviewCarousel" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mascot-dock mascot-guide anim-item" data-anim="scale-in" style="--delay: 1.35s">
+          <img src="images/ip_guide.png" alt="湛江岭南小醒狮介绍财校" class="mascot-img mascot-float" />
+        </div>
+        <div class="page-actions anim-item" data-anim="fade-up" style="--delay: 1.45s">
+          <button type="button" class="gf-btn gf-btn-ghost" data-goto="3" data-transition="fade">返回目录</button>
+          <button type="button" class="gf-btn gf-btn-primary" data-goto="5" data-transition="shutter">下一页</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 5 页：特色名片专题页（德能特色 · 极简清爽，已删掉多余小标签）
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-feature" id="page-5" data-page="5" aria-label="特色名片专题页：德能特色">
+        <div class="guofeng-decor" aria-hidden="true">
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <svg class="sky-bird-flock flock-low" viewBox="0 0 120 48" width="96" height="38">
+            <path class="bird-wing" d="M12 26 Q21 14 30 24 Q39 14 48 23" fill="none" stroke="#253A2E" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 16 Q65 8 72 15 Q79 8 86 14" fill="none" stroke="#314C3D" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-l" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-1"></span>
+          <span class="glow-mote m1"></span>
+        </div>
+
+        <div class="page-inner feature-inner">
+          <!-- 第一层：景深聚焦大标题 -->
+          <div class="section-header centered anim-item" data-anim="zoom-blur" style="--delay: 0.1s">
+            <h2 class="section-title">德能特色</h2>
+            <p class="section-subtitle">德是能，舍是得 · 产教融合育匠才</p>
+          </div>
+
+          <!-- 第二层：3D 立体翻页展现实训大图（严格遵循 先标题 → 再文字 → 再图片 时序） -->
+          <div class="feature-hero-stage anim-item" data-anim="flip-y" style="--delay: 0.92s">
+            <div class="feature-photo-wrap" id="majorPhotoWrap">
+              <img src="images/major_finance.jpg" alt="财经会计模拟银行实训" id="majorImg" />
+            </div>
+
+            <div class="major-ink-tabs" role="tablist" aria-label="四大特色专业群">
+              <button type="button" class="major-tab is-selected" role="tab" aria-selected="true" data-major="0">财经会计</button>
+              <button type="button" class="major-tab" role="tab" aria-selected="false" data-major="1">商贸电商</button>
+              <button type="button" class="major-tab" role="tab" aria-selected="false" data-major="2">信息技术</button>
+              <button type="button" class="major-tab" role="tab" aria-selected="false" data-major="3">现代服务</button>
+            </div>
+          </div>
+
+          <!-- 第三层：笔触拭开正文（文字先于图片浮现） -->
+          <div class="feature-copy anim-item" data-anim="brush-wipe" style="--delay: 0.5s">
+            <h3 class="feature-copy-title" id="majorTitle">会计事务与金融实训</h3>
+            <p class="feature-copy-desc" id="majorDesc">建有模拟银行与智能财税实训室，将真账实操引入课堂，融合“入学敬职礼、敬业工匠礼、毕业成人礼”德能育人文化，与多所高校开展“三二分段”中高职贯通培养。</p>
+          </div>
+        </div>
+
+        <div class="mascot-dock mascot-sit anim-item" data-anim="scale-in" style="--delay: 1.32s">
+          <img src="images/ip_sit_study.png" alt="湛江岭南小醒狮盘坐研学" class="mascot-img mascot-float" />
+        </div>
+        <div class="page-actions anim-item" data-anim="fade-up" style="--delay: 1.42s">
+          <button type="button" class="gf-btn gf-btn-ghost" data-goto="3" data-transition="fade">返回目录</button>
+          <button type="button" class="gf-btn gf-btn-primary" data-goto="6" data-transition="slide-up">下一页</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 6 页：一日畅游（重点交互页 · 页面水平拖动切换四大时段）
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-day" id="page-6" data-page="6" data-period="morning" aria-label="一日畅游：财校一日体验">
+        <div class="guofeng-decor" aria-hidden="true">
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <svg class="sky-bird-flock flock-low" viewBox="0 0 130 50" width="104" height="40">
+            <path class="bird-wing" d="M12 26 Q21 14 30 24 Q39 14 48 23" fill="none" stroke="#22352A" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 16 Q65 8 72 15 Q79 8 86 14" fill="none" stroke="#2F493A" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="bird-wing w3" d="M90 30 Q96 22 102 28 Q108 22 114 27" fill="none" stroke="#3E5C4A" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-r" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-1"></span>
+          <span class="drift-leaf lf-2"></span>
+          <span class="glow-mote m1"></span>
+        </div>
+
+        <div class="page-inner day-inner">
+          <!-- 第一层：逐字浮现标题 + 弹性提示条 -->
+          <div class="day-header anim-item" data-anim="fade-in" style="--delay: 0.1s">
+            <h2 class="section-title typewriter-text" data-typewriter="财校一日体验">财校一日体验</h2>
+            <div class="day-prompts">
+              <span class="prompt-left">记得点击图片哦</span>
+              <span class="prompt-ribbon"><i class="drag-arrows" aria-hidden="true">⇄</i> 请拖动页面</span>
+            </div>
+          </div>
+
+          <!-- 第二层：卷轴舒展四时段轴 -->
+          <div class="time-axis anim-item" data-anim="scroll-unroll" style="--delay: 0.5s" role="tablist" aria-label="校园时段切换">
+            <button type="button" class="time-node is-active" data-day-idx="0" role="tab" aria-selected="true">
+              <span class="time-clock">07:00</span>
+              <span class="time-name">清晨晨读</span>
+            </button>
+            <button type="button" class="time-node" data-day-idx="1" role="tab" aria-selected="false">
+              <span class="time-clock">09:30</span>
+              <span class="time-name">课堂实训</span>
+            </button>
+            <button type="button" class="time-node" data-day-idx="2" role="tab" aria-selected="false">
+              <span class="time-clock">15:30</span>
+              <span class="time-name">社团活动</span>
+            </button>
+            <button type="button" class="time-node" data-day-idx="3" role="tab" aria-selected="false">
+              <span class="time-clock">18:00</span>
+              <span class="time-name">傍晚漫步</span>
+            </button>
+          </div>
+
+          <!-- 第三层：开放式水平拖动场景（宣纸相片拼贴，点击可放大） -->
+          <div class="day-scroller-wrap anim-item" data-anim="rise-in" style="--delay: 0.88s">
+            <div class="day-scroller" id="dayScroller" tabindex="0" role="region" aria-label="财校一日四个时段水平拖动场景">
+              <article class="day-scene" data-period="morning">
+                <div class="scene-head">
+                  <span class="scene-seal">辰时 · 07:00</span>
+                  <h3>清晨 · 操场晨读</h3>
+                </div>
+                <div class="scene-polaroids">
+                  <button type="button" class="polaroid p-main" data-lightbox-src="images/life_morning.jpg" data-lightbox-title="清晨 · 操场朝气晨读" data-lightbox-desc="迎着港城第一缕晨光，财校学子齐聚操场，书声琅琅、意气风发，开启元气满满的一天。">
+                    <img src="images/life_morning.jpg" alt="清晨操场晨读与集会" draggable="false" />
+                  </button>
+                  <button type="button" class="polaroid p-sub" data-lightbox-src="images/campus_gate_plaza.jpg" data-lightbox-title="清晨 · 红白弯道跑道" data-lightbox-desc="晴空下的绿茵操场与彩色看台，红白弯道见证学子每一次挥洒汗水的奔跑。">
+                    <img src="images/campus_gate_plaza.jpg" alt="清晨弯道塑胶跑道" draggable="false" />
+                  </button>
+                </div>
+                <p class="scene-desc">晨光洒满红白跑道，微风轻拂绿荫，少年迎着朝阳齐声诵读，唤醒书香漫溢的财校清晨。</p>
+              </article>
+
+              <article class="day-scene" data-period="noon">
+                <div class="scene-head">
+                  <span class="scene-seal">巳时 · 09:30</span>
+                  <h3>上午 · 课堂实训</h3>
+                </div>
+                <div class="scene-polaroids">
+                  <button type="button" class="polaroid p-main" data-lightbox-src="images/life_class.jpg" data-lightbox-title="上午 · 专业实训课堂" data-lightbox-desc="双师型名师手把手指导，从财务实操、数字营销到计算机编程，练就立身真本领。">
+                    <img src="images/life_class.jpg" alt="上午教师指导实训课" draggable="false" />
+                  </button>
+                  <button type="button" class="polaroid p-sub" data-lightbox-src="images/major_smartlog.jpg" data-lightbox-title="智能仓储实训中心" data-lightbox-desc="沉浸式现代商贸物流实训车间，把企业真实业务场景搬进校园课堂。">
+                    <img src="images/major_smartlog.jpg" alt="智能仓储实训" draggable="false" />
+                  </button>
+                </div>
+                <p class="scene-desc">走进智慧教室与专业实训室，老师俯身点拨，沙盘推演与代码实操交织，让技能在指尖淬炼成型。</p>
+              </article>
+
+              <article class="day-scene" data-period="afternoon">
+                <div class="scene-head">
+                  <span class="scene-seal">申时 · 15:30</span>
+                  <h3>下午 · 社团活动</h3>
+                </div>
+                <div class="scene-polaroids">
+                  <button type="button" class="polaroid p-main" data-lightbox-src="images/life_club_dance.jpg" data-lightbox-title="下午 · 艺术社团展演" data-lightbox-desc="翩跹舞步绽放青春芳华，多元校园社团让每一位同学都能找到闪光舞台。">
+                    <img src="images/life_club_dance.jpg" alt="下午舞蹈社团活动" draggable="false" />
+                  </button>
+                  <button type="button" class="polaroid p-sub" data-lightbox-src="images/life_club_recite.jpg" data-lightbox-title="经典诵读比赛" data-lightbox-desc="“以声寄初心，诵读传薪火”，在中华诗文雅韵中涵养文化自信。">
+                    <img src="images/life_club_recite.jpg" alt="经典诵读比赛" draggable="false" />
+                  </button>
+                </div>
+                <p class="scene-desc">课后时光精彩纷呈，舞蹈社团霓裳翩翩，诵读与茶艺工坊雅韵悠扬，让青春热爱肆意绽放。</p>
+              </article>
+
+              <article class="day-scene" data-period="evening">
+                <div class="scene-head">
+                  <span class="scene-seal">酉时 · 18:00</span>
+                  <h3>傍晚 · 校园漫步</h3>
+                </div>
+                <div class="scene-polaroids">
+                  <button type="button" class="polaroid p-main" data-lightbox-src="images/campus_avenue.jpg" data-lightbox-title="傍晚 · 林荫校道漫步" data-lightbox-desc="斜阳穿过枝叶洒下斑驳光影，与同窗好友并肩缓行，畅谈理想与未来。">
+                    <img src="images/campus_avenue.jpg" alt="傍晚林荫校道" draggable="false" />
+                  </button>
+                  <button type="button" class="polaroid p-sub" data-lightbox-src="images/campus_evening_walk.jpg" data-lightbox-title="林荫校道静景" data-lightbox-desc="浓荫掩映的宽敞校道通往运动场，三五学子课余结伴漫步树荫下，尽享惬意校园时光。">
+                    <img src="images/campus_evening_walk.jpg" alt="树荫校园步道与学生" draggable="false" />
+                  </button>
+                </div>
+                <p class="scene-desc">夕阳余晖镀暖林荫校道，三五好友漫步翠湖之畔与财道广场，晚风轻柔，珍藏最美青春剪影。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="mascot-dock anim-item" data-anim="scale-in" style="--delay: 1.3s">
+          <img src="images/ip_book_abacus.png" alt="湛江岭南小醒狮手捧算盘与书卷" class="mascot-img mascot-float" />
+        </div>
+        <div class="page-actions anim-item" data-anim="fade-up" style="--delay: 1.4s">
+          <button type="button" class="gf-btn gf-btn-ghost" data-goto="3" data-transition="fade">返回目录</button>
+          <button type="button" class="gf-btn gf-btn-primary" data-goto="7" data-transition="zoom-fade">下一页</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 7 页：古今风采页（让财校记忆更生动 · 双排水平拖动画廊）
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-pastnow" id="page-7" data-page="7" aria-label="古今风采页">
+        <div class="guofeng-decor" aria-hidden="true">
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <svg class="sky-bird-flock flock-low" viewBox="0 0 120 48" width="96" height="38">
+            <path class="bird-wing" d="M12 26 Q21 14 30 24 Q39 14 48 23" fill="none" stroke="#253A2E" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 16 Q65 8 72 15 Q79 8 86 14" fill="none" stroke="#314C3D" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-l" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-1"></span>
+          <span class="glow-mote m2"></span>
+        </div>
+
+        <div class="page-inner pastnow-inner">
+          <div class="pastnow-title-row anim-item" data-anim="swing-in" style="--delay: 0.1s">
+            <h2 class="pn-main">让财校记忆</h2>
+            <span class="pn-accent">更生动</span>
+          </div>
+
+          <div class="gallery-band anim-item" data-anim="brush-wipe" style="--delay: 0.52s">
+            <div class="band-head">
+              <h3 class="band-title">办学底蕴 · 岁月记忆</h3>
+              <span class="drag-pill sm"><i class="drag-arrows" aria-hidden="true">⇄</i> 水平拖动</span>
+            </div>
+            <div class="h-carousel seamless-strip" id="historyCarousel" tabindex="0" role="region" aria-label="办学底蕴水平拖动长卷图片">
+              <figure class="h-slide" data-lightbox-src="images/campus_dorm_court.jpg" data-lightbox-title="岁月庭院 · 旧日时光" data-lightbox-desc="三面围合的宿舍庭院映着南国晴空，见证几代财校学子的青春欢歌与同窗情谊。">
+                <img src="images/campus_dorm_court.jpg" alt="老校区宿舍围合庭院" draggable="false" />
+                <figcaption>岁月庭院</figcaption>
+              </figure>
+              <figure class="h-slide" data-lightbox-src="images/major_tea.jpg" data-lightbox-title="传统茶艺礼韵传承" data-lightbox-desc="以茶修礼、以礼润心，将中华优秀传统文化融入职教素养培养。">
+                <img src="images/major_tea.jpg" alt="茶艺文化传承" draggable="false" />
+                <figcaption>茶韵礼仪</figcaption>
+              </figure>
+              <figure class="h-slide" data-lightbox-src="images/campus_dorm.jpg" data-lightbox-title="绿荫宿舍长廊" data-lightbox-desc="浓荫掩映下的朴素楼宇，藏着清晨奔赴教室与傍晚并肩归巢的同窗情谊。">
+                <img src="images/campus_dorm.jpg" alt="绿荫宿舍长廊" draggable="false" />
+                <figcaption>绿荫长廊</figcaption>
+              </figure>
+              <figure class="h-slide" data-lightbox-src="images/major_cooking.jpg" data-lightbox-title="匠心烘焙薪火传" data-lightbox-desc="西点烘焙实训室里师生携手制作精致蛋糕，于细腻工艺中尽显职教匠心。">
+                <img src="images/major_cooking.jpg" alt="西点烘焙技能实训" draggable="false" />
+                <figcaption>匠心烘焙</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="gallery-band anim-item" data-anim="curtain-up" style="--delay: 0.96s">
+            <div class="band-head">
+              <h3 class="band-title">现代地标 · 智慧校园</h3>
+              <span class="drag-pill sm"><i class="drag-arrows" aria-hidden="true">⇄</i> 滑动切换</span>
+            </div>
+            <div class="single-slider" id="modernSlider" tabindex="0" role="region" aria-label="现代地标单张滑动幻灯片">
+              <div class="slider-viewport">
+                <div class="slider-track" id="modernSliderTrack">
+                  <figure class="slider-item" data-lightbox-src="images/campus_finance_building.jpg" data-lightbox-title="财经商贸实训基地" data-lightbox-desc="晴空映照下的财经商贸实训基地大楼，与火红木棉、彩色看台和活力学子相映成趣。">
+                    <img src="images/campus_finance_building.jpg" alt="财经商贸实训基地大楼" class="img-pos-lower" draggable="false" />
+                    <figcaption><span>财经商贸实训楼</span><em>1 / 4</em></figcaption>
+                  </figure>
+                  <figure class="slider-item" data-lightbox-src="images/campus_computer_lab.jpg" data-lightbox-title="智慧教室与计算机中心" data-lightbox-desc="90间网络多媒体智慧教室、2700余台高性能计算机，赋能数字化技能腾飞。">
+                    <img src="images/campus_computer_lab.jpg" alt="智慧计算机实训课堂" draggable="false" />
+                    <figcaption><span>智慧教室</span><em>2 / 4</em></figcaption>
+                  </figure>
+                  <figure class="slider-item" data-lightbox-src="images/campus_logistics.jpg" data-lightbox-title="现代物流实训基地" data-lightbox-desc="校企共建现代化物流与商贸实训基地，精准对接湾区产业需求。">
+                    <img src="images/campus_logistics.jpg" alt="物流实训基地" draggable="false" />
+                    <figcaption><span>物流实训基地</span><em>3 / 4</em></figcaption>
+                  </figure>
+                  <figure class="slider-item" data-lightbox-src="images/campus_modern2.jpg" data-lightbox-title="信息技术实训基地大楼" data-lightbox-desc="湛蓝晴空下的信息技术实训基地大楼，见证新时代财校高质量发展新征程。">
+                    <img src="images/campus_modern2.jpg" alt="信息技术实训基地大楼" draggable="false" />
+                    <figcaption><span>信息实训基地</span><em>4 / 4</em></figcaption>
+                  </figure>
+                </div>
+                <button type="button" class="slider-nav prev" id="modernPrev" aria-label="上一张">‹</button>
+                <button type="button" class="slider-nav next" id="modernNext" aria-label="下一张">›</button>
+              </div>
+              <div class="slider-dots" id="modernSliderDots" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mascot-dock mascot-lantern anim-item" data-anim="scale-in" style="--delay: 1.32s">
+          <img src="images/ip_lantern.png" alt="湛江岭南小醒狮手提灯笼漫步" class="mascot-img mascot-float" />
+        </div>
+        <div class="page-actions anim-item" data-anim="fade-up" style="--delay: 1.42s">
+          <button type="button" class="gf-btn gf-btn-ghost" data-goto="3" data-transition="fade">返回目录</button>
+          <button type="button" class="gf-btn gf-btn-primary" data-goto="8" data-transition="fade">下一页</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 8 页：感谢遇见 · 结尾寄语页
+           ========================================================= -->
+      <section class="h5-page page-guofeng page-ending" id="page-8" data-page="8" aria-label="感谢遇见结尾页">
+        <div class="guofeng-decor" aria-hidden="true">
+          <canvas class="fw-canvas" data-fw="festive"></canvas>
+          <img src="images/decor_bamboo.svg" alt="" class="decor-bamboo bamboo-tr sway-loop" />
+          <svg class="sky-bird-flock flock-low" viewBox="0 0 120 48" width="96" height="38">
+            <path class="bird-wing" d="M12 26 Q21 14 30 24 Q39 14 48 23" fill="none" stroke="#253A2E" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="bird-wing w2" d="M58 16 Q65 8 72 15 Q79 8 86 14" fill="none" stroke="#314C3D" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-sparkle sp-l" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <div class="gf-sparkle sp-r" aria-hidden="true"><span>✦</span><span class="s2">✧</span><span class="s3">✦</span></div>
+          <span class="drift-leaf lf-1"></span>
+          <span class="drift-leaf lf-2"></span>
+          <span class="glow-mote m1"></span>
+          <span class="glow-mote m2"></span>
+        </div>
+
+        <div class="page-inner ending-inner">
+          <h2 class="ending-title typewriter-text anim-item" data-anim="fade-in" style="--delay: 0.1s" data-typewriter="感谢遇见 · 财校">感谢遇见 · 财校</h2>
+
+          <div class="ending-letter anim-item" data-anim="zoom-blur" style="--delay: 0.6s">
+            <p>翻阅财校过往，漫步林荫校道，湛江财贸学校不只是一方求学沃土，更沉淀着六十七载职教匠心，藏着青春最炙热的技能梦想。</p>
+            <p class="ending-verse">湖畔留韵，书声长存；遇见财校的故事，永远未完待续。</p>
+          </div>
+
+          <div class="ending-collage" aria-label="校园风采留影">
+            <button type="button" class="collage-card card-1 anim-item" data-anim="fly-left-tilt" style="--delay: 0.78s; --end-rot: -4deg" data-lightbox-src="images/major_hotel_service.jpg" data-lightbox-title="技能风采 · 匠心相伴" data-lightbox-desc="规范贴心的专业实训，锻造湛江财贸学子的职业素养。">
+              <img src="images/major_hotel_service.jpg" alt="酒店服务技能实训风采" />
+            </button>
+            <button type="button" class="collage-card card-2 anim-item" data-anim="fly-right-tilt" style="--delay: 0.94s; --end-rot: 4deg" data-lightbox-src="images/major_cash_counting.jpg" data-lightbox-title="点钞实训 · 精益求精" data-lightbox-desc="指尖翻飞练就真本领，彰显财校学子专注笃行之风。">
+              <img src="images/major_cash_counting.jpg" alt="财经学子手工点钞实训" />
+            </button>
+            <button type="button" class="collage-card card-3 anim-item" data-anim="fly-left-tilt" style="--delay: 1.1s; --end-rot: 3deg" data-lightbox-src="images/major_etiquette.jpg" data-lightbox-title="礼仪风采 · 自信绽放" data-lightbox-desc="以礼润德，以技立身。">
+              <img src="images/major_etiquette.jpg" alt="校园礼仪风采" />
+            </button>
+            <button type="button" class="collage-card card-4 anim-item" data-anim="fly-right-tilt" style="--delay: 1.26s; --end-rot: -3deg" data-lightbox-src="images/campus_zhixing_building.jpg" data-lightbox-title="知行新楼 · 筑梦起航" data-lightbox-desc="广东省湛江市麻章区麻赤路109号。">
+              <img src="images/campus_zhixing_building.jpg" alt="知行教学综合楼新貌" />
+            </button>
+          </div>
+
+          <div class="ending-footer-info anim-item" data-anim="fade-up" style="--delay: 1.36s">
+            <img src="images/school_logo.png" alt="湛江财贸学校" class="ending-logo" />
+            <p>湛江市麻章区麻赤路109号 · 0759-3306063</p>
+          </div>
+        </div>
+
+        <div class="mascot-dock mascot-lantern anim-item" data-anim="bounce-pop" style="--delay: 1.28s">
+          <img src="images/ip_lantern.png" alt="湛江岭南小醒狮提灯道别" class="mascot-img mascot-float" />
+        </div>
+        <div class="page-actions anim-item" data-anim="fade-up" style="--delay: 1.42s">
+          <button type="button" class="gf-btn gf-btn-ghost" data-goto="2" data-transition="zoom-fade">重温封面</button>
+          <button type="button" class="gf-btn gf-btn-primary" data-goto="3" data-transition="shutter">返回目录</button>
+        </div>
+      </section>
+
+      <!-- 图片点击放大鉴赏弹窗 -->
+      <dialog class="photo-dialog" id="photoDialog" aria-labelledby="dialogTitle">
+        <div class="dialog-card">
+          <button type="button" class="dialog-close" id="dialogClose" aria-label="关闭大图">×</button>
+          <img src="" alt="" id="dialogImg" />
+          <div class="dialog-meta">
+            <h4 id="dialogTitle"></h4>
+            <p id="dialogDesc"></p>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <!-- 桌面端外侧快捷预览点（仅宽屏调试可见，手机全屏自动隐藏） -->
+    <aside class="desktop-rail" aria-label="页面快捷预览切换">
+      <button type="button" class="rail-dot is-active" data-goto="1" data-transition="fade" title="第1页：引导页">1</button>
+      <button type="button" class="rail-dot" data-goto="2" data-transition="fade" title="第2页：封面页">2</button>
+      <button type="button" class="rail-dot" data-goto="3" data-transition="shutter" title="第3页：目录页">3</button>
+      <button type="button" class="rail-dot" data-goto="4" data-transition="slide-left" title="第4页：概览页">4</button>
+      <button type="button" class="rail-dot" data-goto="5" data-transition="shutter" title="第5页：德能特色">5</button>
+      <button type="button" class="rail-dot" data-goto="6" data-transition="slide-up" title="第6页：一日畅游">6</button>
+      <button type="button" class="rail-dot" data-goto="7" data-transition="zoom-fade" title="第7页：古今风采">7</button>
+      <button type="button" class="rail-dot" data-goto="8" data-transition="fade" title="第8页：感谢遇见">8</button>
+    </aside>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
